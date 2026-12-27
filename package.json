@@ -1,0 +1,62 @@
+{
+  "name": "transcriptfeed-mcp",
+  "version": "0.1.0",
+  "description": "Zero-dependency MCP stdio proxy, lightweight CLI, and Agent Skills for TranscriptFeed YouTube Transcript API.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "youtube-transcript-api",
+    "youtube-captions",
+    "rag",
+    "llm",
+    "ai-agents",
+    "agent-skills",
+    "transcriptfeed"
+  ],
+  "homepage": "https://transcriptfeed.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/transcriptfeed/transcriptfeed-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/transcriptfeed/transcriptfeed-mcp/issues"
+  },
+  "license": "MIT",
+  "mcpName": "io.github.transcriptfeed/transcriptfeed-mcp",
+  "publishConfig": {
+    "access": "public"
+  },
+  "author": "TranscriptFeed (https://transcriptfeed.com)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "transcriptfeed-mcp": "dist/bin/transcriptfeed-mcp.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "typescript": "^5.9.2"
+  }
+}
