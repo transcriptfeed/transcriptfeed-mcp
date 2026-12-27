@@ -2,29 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.transcriptfeed/transcriptfeed-mcp",
   "title": "TranscriptFeed",
-  "description": "YouTube transcript, batch extraction, chapter-aware RAG chunking, metadata, RSS, search, playlist, and comments MCP server.",
+  "description": "YouTube transcripts, batch RAG chunking, metadata, RSS, search, playlists & comments MCP server.",
   "version": "0.1.0",
   "websiteUrl": "https://transcriptfeed.com/mcp-guide",
   "repository": {
     "url": "https://github.com/transcriptfeed/transcriptfeed-mcp",
     "source": "github"
   },
-  "packages": [
-    {
-      "registryType": "npm",
-      "identifier": "transcriptfeed-mcp",
-      "version": "0.1.0",
-      "transport": { "type": "stdio" },
-      "environmentVariables": [
-        {
-          "name": "TRANSCRIPTFEED_API_KEY",
-          "description": "tf_ API key from https://transcriptfeed.com/sign-up",
-          "isRequired": true,
-          "isSecret": true
-        }
-      ]
-    }
-  ],
   "remotes": [
     {
       "type": "streamable-http",

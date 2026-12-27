@@ -1,0 +1,64 @@
+name: Publish MCP Registry metadata
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency: mcp-registry-publication
+
+jobs:
+  publish:
+    if: github.repository == 'transcriptfeed/transcriptfeed-mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Check existing MCP Registry version
+        id: check
+        run: |
+          set -euo pipefail
+          version=$(jq -er '.version' server.json)
+          name=$(jq -er '.name' server.json)
+          if [ "$name" != "io.github.transcriptfeed/transcriptfeed-mcp" ]; then
+            echo "Unexpected server name: $name" >&2
+            exit 1
+          fi
+          encoded_name=$(jq -rn --arg v "$name" '$v | @uri')
+          url="https://registry.modelcontextprotocol.io/v0.1/servers/$encoded_name/versions/$version"
+          status=$(curl -sS --retry 2 -o record.json -w '%{http_code}' "$url")
+          case "$status" in
+            200)
+              jq -e --arg name "$name" --arg version "$version" \
+                '.server.name == $name and .server.version == $version' record.json
+              echo "Version $version already published; skipping publish."
+              ;;
+            404)
+              echo 'publish=true' >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "Registry returned HTTP $status" >&2
+              cat record.json >&2 || true
+              exit 1
+              ;;
+          esac
+
+      - name: Verify the publisher and publish server.json
+        if: steps.check.outputs.publish == 'true'
+        env:
+          PUBLISHER_VERSION: v1.8.45
+          PUBLISHER_SHA256: bc5788bfe84a5766eaed844a17116c12dc4ea1e90d840fa2fa723f7561d05a83
+        run: |
+          set -euo pipefail
+          url="https://github.com/modelcontextprotocol/registry/releases/download/$PUBLISHER_VERSION/mcp-publisher_linux_amd64.tar.gz"
+          curl -fsSL --retry 2 -o publisher.tar.gz "$url"
+          echo "$PUBLISHER_SHA256  publisher.tar.gz" | sha256sum --check
+          tar -xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher validate
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
