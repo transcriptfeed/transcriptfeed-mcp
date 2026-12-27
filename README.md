@@ -1,4 +1,6 @@
 # transcriptfeed-mcp
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-transcriptfeed-transcriptfeed-mcp-00f9a15d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-transcriptfeed-transcriptfeed-mcp-00f9a15d)
+
 
 Zero-dependency MIT stdio MCP proxy, lightweight CLI, and Agent Skills for the [TranscriptFeed YouTube Transcript API](https://transcriptfeed.com) (`v1.0.0`).
 
