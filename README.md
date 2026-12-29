@@ -103,6 +103,8 @@ Every tool sets `readOnlyHint: true`, `destructiveHint: false`, and `idempotentH
 - Documentation: https://transcriptfeed.com/docs
 - MCP Setup Guide: https://transcriptfeed.com/mcp-guide
 - MCP Server Card: https://transcriptfeed.com/.well-known/mcp/server-card.json
+- Official MCP Registry: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.transcriptfeed%2Ftranscriptfeed-mcp/versions/0.1.0
+- Dify Marketplace Plugin: https://marketplace.dify.ai/plugin/transcriptfeed/transcriptfeed
 - OpenAPI 3.1 Spec: https://transcriptfeed.com/openapi.json
 - Public Docs & Guides: https://github.com/transcriptfeed/docs
 - n8n Community Node: https://github.com/transcriptfeed/n8n-nodes-transcriptfeed
